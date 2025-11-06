@@ -1,50 +1,70 @@
-# Welcome to your Expo app 👋
+# Usercentrics React Native New Architecture Build Error Demo
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Getting Started
 
-## Get started
+Follow these steps to run the project:
 
-1. Install dependencies
-
+1. Install dependencies:
    ```bash
    npm install
    ```
 
-2. Start the app
-
+2. Prebuild the project:
    ```bash
-   npx expo start
+   npx expo prebuild --clean
    ```
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+3. Run on iOS (❌ This step fails)
 ```bash
-npm run reset-project
+npx expo run:ios
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+***Error:***
+```bash
+› Executing expousercentricsnewarchitecture » [CP] Check Pods Manifest.lock
+› Executing expousercentricsnewarchitecture » [Expo] Configure project
+› Copying   ios/expousercentricsnewarchitecture/Supporting/Expo.plist ➜ ./Expo.plist
+› Compiling expousercentricsnewarchitecture » SplashScreen.storyboard
+› Linking   expousercentricsnewarchitecture » __preview.dylib
+› Copying   ./PrivacyInfo.xcprivacy ➜ ios/expousercentricsnewarchitecture/PrivacyInfo.xcprivacy
 
-## Learn more
+❌  (ios/Pods/Headers/Public/React-Fabric/react/renderer/core/EventBeat.h:10:10)
 
-To learn more about developing your project with Expo, look at the following resources:
+   8 | #pragma once
+   9 | 
+> 10 | #include <atomic>
+     |          ^ 'atomic' file not found
+  11 | #include <functional>
+  12 | #include <memory>
+  13 | 
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
 
-## Join the community
+❌  (ios/Pods/Headers/Public/React-Fabric/react/renderer/components/view/BaseViewEventEmitter.h:10:10)
 
-Join our community of developers creating universal apps.
+   8 | #pragma once
+   9 | 
+> 10 | #include <memory>
+     |          ^ 'memory' file not found
+  11 | #include <mutex>
+  12 | 
+  13 | #include <react/renderer/core/LayoutMetrics.h>
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+❌  (ios/Pods/Headers/Public/ExpoHead/LinkPreviewNativeNavigation.h:3:9)
+
+  1 | // Copyright 2015-present 650 Industries. All rights reserved.
+  2 | 
+> 3 | #import <RNScreens/RNSDismissibleModalProtocol.h>
+    |         ^ could not build module 'RNScreens'
+  4 | #import <RNScreens/RNSTabBarController.h>
+  5 | 
+  6 | @interface LinkPreviewNativeNavigationObjC : NSObject
+
+› Preparing expousercentricsnewarchitecture » Info.plist
+    Run script build phase '[CP-User] [Hermes] Replace Hermes for the right configuration, if needed' will be run during every build because it does not specify any outputs. To address this issue, either add output dependencies to the script phase, or configure it to run in every build by unchecking "Based on dependency analysis" in the script phase. (in target 'hermes-engine' from project 'Pods')
+
+› 3 error(s), and 1 warning(s)
+
+CommandError: Failed to build iOS project. "xcodebuild" exited with error code 65.
+
+```
